@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'my-app'
+        EC2_SSH_KEY = credentials('ec2-ssh-key')
+    }
+
+    stages {
+        stage('Build JAR') { steps { sh 'mvn clean package' } }
+        stage('Build & Push Image') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    sh 'docker build -t ${DOCKER_USER}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                    sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+                    sh 'docker push ${DOCKER_USER}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                }
+            }
+        }
+        stage('Provision EC2') {
+            steps {
+                dir('terraform') {
+                    sh 'terraform init'
+                    sh 'terraform apply -auto-approve'
+                }
+            }
+        }
+        stage('Deploy to EC2') {
+            steps {
+                sshagent(credentials: ['ec2-ssh-key']) {
+                    script {
+                        def ip = sh(script: 'cd terraform && terraform output -raw server_ip', returnStdout: true).trim()
+                        sh "ssh -o StrictHostKeyChecking=no ubuntu@${ip} 'docker-command...'"
+                    }
+                }
+            }
+        }
+    }
+}
