@@ -1,0 +1,12 @@
+---
+- name: Install docker
+  hosts: docker_server
+  become: true
+  roles:
+    - docker
+
+- name: Deploy the app
+  hosts: docker_server
+  become: true
+  roles:
+    - app

@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Install Ansible on control node') {
+            steps {
+                sshagent(credentials: ['ansible-ssh-key']) {
+                    sh '''
+                        scp -o StrictHostKeyChecking=no -r ansible-files ubuntu@<ansible-control-node-ip>:/home/ubuntu/
+                        ssh -o StrictHostKeyChecking=no ubuntu@<ansible-control-node-ip> 'sudo apt-get update -y && sudo apt-get install -y ansible python3-boto3'
+                    '''
+                }
+            }
+        }
+        stage('Run Ansible playbook') {
+            steps {
+                sshagent(credentials: ['ansible-ssh-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no ubuntu@<ansible-control-node-ip> 'cd ansible-files && ansible-playbook --inventory hosts deploy-docker.yaml'
+                    '''
+                }
+            }
+        }
+    }
+}

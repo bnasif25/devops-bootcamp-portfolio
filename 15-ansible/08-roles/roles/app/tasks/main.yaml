@@ -1,0 +1,19 @@
+---
+- name: Create the app directory
+  file:
+    path: /home/appuser/app
+    state: directory
+    owner: appuser
+    group: appuser
+
+- name: Copy the docker-compose file
+  copy:
+    src: docker-compose.yaml
+    dest: /home/appuser/app/docker-compose.yaml
+    owner: appuser
+    group: appuser
+
+- name: Start the containers
+  command: docker compose up -d
+  args:
+    chdir: /home/appuser/app

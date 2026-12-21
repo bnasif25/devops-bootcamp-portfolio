@@ -1,0 +1,53 @@
+---
+- name: Install docker
+  hosts: docker_server
+  become: true
+  tasks:
+    - name: Install docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+
+    - name: Start the docker daemon
+      systemd:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Install docker compose
+      apt:
+        name: docker-compose-v2
+        state: present
+
+- name: Create new linux user
+  hosts: docker_server
+  become: true
+  tasks:
+    - name: Create the app user
+      user:
+        name: appuser
+        comment: App User
+
+- name: Start docker containers
+  hosts: docker_server
+  become: true
+  become_user: appuser
+  tasks:
+    - name: Copy the docker-compose file
+      copy:
+        src: docker-compose.yaml
+        dest: /home/appuser/docker-compose.yaml
+
+    - name: Start the containers
+      command: docker compose -f docker-compose.yaml up -d
+      args:
+        chdir: /home/appuser
+
+    - name: Check docker is running
+      command: docker ps
+      register: docker_ps
+
+    - name: Show the containers
+      debug:
+        msg: "{{ docker_ps.stdout_lines }}"

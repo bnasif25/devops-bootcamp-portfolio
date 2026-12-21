@@ -10,6 +10,7 @@ Labs and demo projects from the TechWorld with Nana DevOps Bootcamp, one folder 
 | 10 — Container orchestration with Kubernetes | [10-kubernetes](10-kubernetes/) | mongodb + mongo-express on minikube (configmap/secret), mosquitto volumes, helm chart, private registry, microservices manifests, helmfile |
 | 13 — Programming with Python | [13-python](13-python/) | countdown app, spreadsheet automation, GitLab API project list |
 | 14 — Automation with Python | [14-python-automation](14-python-automation/) | ec2 tags, ec2 status checks, eks info, volume backups/restore, website monitoring, terraform ec2 |
+| 15 — Configuration management with Ansible | [15-ansible](15-ansible/) | nodejs + nexus deploy playbooks, docker, terraform integration, dynamic inventory, k8s, jenkins, roles |
 
 Study notes: [notes/](notes/).
 
