@@ -1,17 +1,12 @@
 # DevOps Bootcamp Portfolio
 
-Hands-on labs completed during the TechWorld with Nana DevOps Bootcamp.
+Labs and demo projects from the TechWorld with Nana DevOps Bootcamp, one folder per module.
 
-## Completed labs
+| Module | Folder | What's inside |
+|---|---|---|
+| 07 — Containers with Docker | [07-docker](07-docker/) | node + mongo + mongo-express local dev, Dockerfile, volumes |
+| 08 — Build automation & CI/CD with Jenkins | [08-jenkins](08-jenkins/) | java-maven-app pipeline (Jenkinsfile), jenkins-shared-library, install notes, job screenshots |
 
-- [Docker: Local Development with MongoDB and Node.js](Docker/01-local-development/)
+Study notes: [notes/](notes/).
 
-## Attribution
-
-The Docker lab uses application code supplied by [TechWorld with Nana](https://gitlab.com/twn-devops-bootcamp/latest/07-docker/js-app). My work covers configuring the local Docker environment, running the application, and verifying database storage.
-
-The included Dockerfile and Compose configuration are supplied course examples; this completed lab used Node.js on the host and separate Docker commands for MongoDB and Mongo Express.
-
-## Local demo credentials
-
-Credentials in the supplied examples are disposable local demo values. Do not reuse them for deployed applications.
+Application code in the labs comes from the course's demo repos ([twn-devops-bootcamp](https://gitlab.com/twn-devops-bootcamp/latest)). The Dockerfiles, Jenkinsfiles, manifests and everything else are what I built while following the demos.
