@@ -1,0 +1,45 @@
+releases:
+  - name: redis-cart
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/redis-cart-values.yaml
+  - name: adservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/adservice-values.yaml
+  - name: cartservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/cartservice-values.yaml
+  - name: checkoutservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/checkoutservice-values.yaml
+  - name: currencyservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/currencyservice-values.yaml
+  - name: emailservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/emailservice-values.yaml
+  - name: frontend
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/frontend-values.yaml
+  - name: paymentservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/paymentservice-values.yaml
+  - name: productcatalogservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/productcatalogservice-values.yaml
+  - name: recommendationservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/recommendationservice-values.yaml
+  - name: shippingservice
+    chart: ../06-helm-chart-microservices/charts/microservice
+    values:
+      - ../06-helm-chart-microservices/values/shippingservice-values.yaml

@@ -1,0 +1,15 @@
+architecture: replicaset
+replicaCount: 3
+persistence:
+  storageClass: "linode-block-storage"
+auth:
+  rootPassword: secret-root-pwd
+image:
+  registry: docker.io
+  repository: bitnamisecure/mongodb
+  tag: latest
+global:
+  security:
+    allowInsecureImages: true
+metrics:
+  enabled: false

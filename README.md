@@ -6,6 +6,7 @@ Labs and demo projects from the TechWorld with Nana DevOps Bootcamp, one folder 
 |---|---|---|
 | 07 — Containers with Docker | [07-docker](07-docker/) | node + mongo + mongo-express local dev, Dockerfile, volumes |
 | 08 — Build automation & CI/CD with Jenkins | [08-jenkins](08-jenkins/) | java-maven-app pipeline (Jenkinsfile), jenkins-shared-library, install notes, job screenshots |
+| 10 — Container orchestration with Kubernetes | [10-kubernetes](10-kubernetes/) | mongodb + mongo-express on minikube (configmap/secret), mosquitto volumes, helm chart, private registry, microservices manifests, helmfile |
 
 Study notes: [notes/](notes/).
 
