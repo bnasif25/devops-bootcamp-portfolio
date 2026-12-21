@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: main-rules-alert-config
+  namespace: monitoring
+spec:
+  receivers:
+  - name: 'email'
+    emailConfigs:
+    - to: 'you@example.com'
+      from: 'you@example.com'
+      smarthost: 'smtp.gmail.com:587'
+      authUsername: 'you@example.com'
+      authIdentity: 'you@example.com'
+      authPassword:
+        name: gmail-auth
+        key: password
+  route:
+    receiver: 'email'
+    groupBy: ['namespace']
+    groupWait: 30s
+    groupInterval: 5m
+    repeatInterval: 12h

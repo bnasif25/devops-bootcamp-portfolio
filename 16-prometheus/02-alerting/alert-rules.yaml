@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: host-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+  - name: host.rules
+    rules:
+    - alert: HostHighCpuLoad
+      expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 50
+      for: 2m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Host CPU load high"
+        description: "CPU load on host is over 50% (value = {{ $value }}, instance = {{ $labels.instance }})"
+    - alert: PodCannotStart
+      expr: kube_pod_container_status_waiting_reason{reason=~"CrashLoopBackOff|ImagePullBackOff"} > 0
+      for: 2m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Pod cannot start"
+        description: "Pod {{ $labels.pod }} in {{ $labels.namespace }} is waiting: {{ $labels.reason }}"
